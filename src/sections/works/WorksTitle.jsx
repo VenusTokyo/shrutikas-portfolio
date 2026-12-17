@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { throughPoints } from '../../lib/workLine';
 import { useFrameSize } from '../../hooks/useFrameSize';
@@ -12,11 +13,9 @@ const CURL = [
 ];
 
 /**
- * The opening screen: just the word, very large.
- *
- * The title is set in the handwriting font for now and is meant to be swapped
- * for a hand-lettered image — replace the <h1>'s text with a next/image of it
- * and keep the <h1> around it, so the page still has its heading.
+ * The opening screen: just the word, hand-lettered and very large. The image
+ * sits inside the <h1>, with "Works" as its alt text, so the page still has its
+ * heading for screen readers and search.
  *
  * The line here draws itself once, on arrival, rather than with the scroll:
  * there is nothing above it to scroll through, and it is the thing that says
@@ -83,8 +82,19 @@ export default function WorksTitle() {
       )}
 
       <div className="absolute inset-x-0 top-[22%] flex flex-col items-center md:top-[16%]">
-        <h1 className="-rotate-3 font-gochi text-[clamp(6rem,24vw,16rem)] leading-none text-ocean">
-          Works
+        {/* The lettering already runs uphill, so it isn't tilted further. It
+            is the first thing on screen, so it loads first. */}
+        <h1 className="w-[94vw] max-w-[62rem] md:w-[80vw]">
+          <Image
+            src="/works.png"
+            alt="Works"
+            width={3141}
+            height={763}
+            priority
+            sizes="(min-width: 768px) min(80vw, 62rem), 94vw"
+            className="h-auto w-full select-none"
+            draggable={false}
+          />
         </h1>
         <p className="mt-3 font-gochi text-lg text-navy-dark md:text-2xl">
           sites I designed and built
