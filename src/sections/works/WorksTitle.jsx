@@ -52,7 +52,7 @@ export default function WorksTitle() {
         href="/"
         className="absolute left-4 top-4 z-10 font-gochi text-base text-charcoal transition-colors hover:text-ocean md:left-8 md:top-6 md:text-lg"
       >
-        &larr; back to Shrutika&apos;s world
+        &larr; home
       </Link>
 
       {d && (

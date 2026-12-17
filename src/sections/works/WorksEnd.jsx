@@ -57,7 +57,7 @@ export default function WorksEnd() {
             href="/"
             className="text-lg text-ocean transition-transform hover:-translate-x-1 md:text-xl"
           >
-            &larr; back to Shrutika&apos;s world
+            &larr; home
           </Link>
         </div>
       </div>
