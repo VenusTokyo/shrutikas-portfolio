@@ -5,11 +5,13 @@ import { throughPoints } from '../../lib/workLine';
 import { useFrameSize } from '../../hooks/useFrameSize';
 
 // The line's first stretch: a curl under the title, then down to the middle of
-// the bottom edge, where the first work's piece picks it up. In shares of the
+// the bottom edge, where the first work's piece picks it up. The last two
+// points sit on the middle line so it arrives heading straight down, the way
+// the next piece sets off. In shares of the
 // frame, so it lands in the same place on any screen.
 const CURL = [
   [0.3, 0.66], [0.42, 0.7], [0.58, 0.69], [0.68, 0.655], [0.71, 0.675],
-  [0.66, 0.72], [0.56, 0.77], [0.51, 0.87], [0.5, 1],
+  [0.66, 0.72], [0.56, 0.77], [0.5, 0.88], [0.5, 1],
 ];
 
 /**

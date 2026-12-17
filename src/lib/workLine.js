@@ -26,6 +26,18 @@ export function throughPoints(points) {
 }
 
 const r = (n) => Math.round(n * 10) / 10;
+
+/**
+ * The last stretch of a frame's piece: from a point straight above `x`, down to
+ * the middle of the bottom edge as one long S. It sets off heading straight down
+ * and arrives heading straight down, which is how the next frame's piece leaves
+ * its top edge — so where the two meet there is no corner for the eye to catch,
+ * however far the line has to cross to get there.
+ */
+const settle = ([x, y], w, h) => {
+  const half = (h - y) * 0.5;
+  return `C${r(x)} ${r(y + half)} ${r(w / 2)} ${r(h - half)} ${r(w / 2)} ${r(h)}`;
+};
 const PAIR = /(-?\d*\.?\d+) (-?\d*\.?\d+)/g;
 
 // Path data here is only ever absolute M and C commands with space-separated
@@ -92,11 +104,11 @@ export function workLineParts({ w, h, mark, box, gutter = 0 }) {
   // the middle at the very bottom, where the next frame picks it up.
   if (gutter) {
     const gx = w - gutter;
+    const turn = [gx, h * 0.78];
     const out = throughPoints([
-      [ex, ey], [gx, ey + h * 0.06], [gx, h * 0.5], [gx, h * 0.86],
-      [cx + (gx - cx) * 0.35, h * 0.96], [cx, h],
+      [ex, ey], [gx, ey + h * 0.06], [gx, h * 0.5], [gx, turn[1] - 40], turn,
     ]);
-    return [entry, continuing(placed.d), continuing(out)];
+    return [entry, continuing(placed.d), `${continuing(out)} ${settle(turn, w, h)}`];
   }
 
   // Out: carries on a little in the direction the mark finished in, comes down
@@ -107,13 +119,16 @@ export function workLineParts({ w, h, mark, box, gutter = 0 }) {
   // line out to the screen edge and back in a hairpin.
   const reach = Math.min(45, w * 0.035);
   const mx = box.x + box.w / 2;
+  // Down the mark's column to just under the mark, then the long S across to
+  // the middle. The two stacked points before the S get the line heading
+  // straight down first, so the S picks it up without a bend.
+  const turn = [mx, Math.min(h * 0.86, Math.max(ey + 70, h * 0.7))];
   const out = throughPoints([
     [ex, ey],
     [Math.max(40, Math.min(w - 40, ex + hx * reach)), ey + Math.max(hy * reach, 36)],
-    [mx, Math.max(ey + 80, h * 0.85)],
-    [cx + (mx - cx) * 0.35, h * 0.95],
-    [cx, h],
+    [mx, turn[1] - 36],
+    turn,
   ]);
 
-  return [entry, continuing(placed.d), continuing(out)];
+  return [entry, continuing(placed.d), `${continuing(out)} ${settle(turn, w, h)}`];
 }
