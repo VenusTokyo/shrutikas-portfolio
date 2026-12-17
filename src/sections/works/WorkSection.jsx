@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import ScrubbedLine from './ScrubbedLine';
 import WorkCard from './WorkCard';
-import { workLineParts } from '../../lib/workLine';
+import { workLineParts, TITLE_EXIT } from '../../lib/workLine';
 import { useFrameSize } from '../../hooks/useFrameSize';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
@@ -22,6 +22,10 @@ const CARD_AT = 0.22;
 const MARK_COL = 0.42;
 
 const ends = (approach) => [approach, MARK_DONE, 1];
+// The first work waits for the title's line to reach the bottom of the title
+// screen — halfway through its approach — so only one hook is ever on its way
+// down. The others start drawing as soon as they come up the screen.
+const afterTitle = (approach) => approach * 0.5;
 
 /**
  * One work: a runway with a sticky, one-screen frame inside it. As the frame
@@ -36,7 +40,9 @@ export default function WorkSection({ work, index, onOpen }) {
   const sectionRef = useRef(null);
   const [frameRef, { w, h }] = useFrameSize();
   const isMobile = useIsMobile();
-  const markLeft = index % 2 === 0;
+  // The line arrives at the first work from the rod tip, on the right, so the
+  // first mark goes on the right to meet it; after that they alternate.
+  const markLeft = index % 2 === 1;
 
   const box = useMemo(() => {
     if (!w || !h) return null;
@@ -54,7 +60,15 @@ export default function WorkSection({ work, index, onOpen }) {
   const parts = useMemo(
     // The gutter sits inside the card's side padding (4.5vw), so the line runs
     // down the margin beside the site rather than through it.
-    () => (box ? workLineParts({ w, h, mark: work.mark, box, gutter: isMobile ? w * 0.03 : 0 }) : []),
+    () => (box ? workLineParts({
+            w,
+            h,
+            mark: work.mark,
+            box,
+            gutter: isMobile ? w * 0.03 : 0,
+            // The first work picks the line up where the title screen left it.
+            enterX: index === 0 ? w * TITLE_EXIT : w / 2,
+          }) : []),
     [box, w, h, work.mark, isMobile]
   );
 
@@ -81,6 +95,7 @@ export default function WorkSection({ work, index, onOpen }) {
           sectionRef={sectionRef}
           parts={parts}
           ends={ends}
+          start={index === 0 ? afterTitle : undefined}
           width={w}
           height={h}
           onProgress={onProgress}

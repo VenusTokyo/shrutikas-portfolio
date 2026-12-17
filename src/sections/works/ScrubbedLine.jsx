@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 
 const INK = '#274270';
-const TIP = '#4289cb';
 // How much of the remaining distance the pen covers each frame. Below 1 so the
 // line trails the scroll a little, which is what makes it read as a string
 // being pulled rather than a progress bar.
@@ -9,8 +8,10 @@ const FOLLOW = 0.2;
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-// Straight-line interpolation through a set of (x, y) breakpoints.
+// Straight-line interpolation through a set of (x, y) breakpoints, held at the
+// first value before the first breakpoint.
 function piecewise(x, xs, ys) {
+  if (x <= xs[0]) return ys[0];
   for (let i = 1; i < xs.length; i++) {
     if (x <= xs[i]) {
       const span = xs[i] - xs[i - 1] || 1;
@@ -34,8 +35,35 @@ function piecewise(x, xs, ys) {
  *
  * `onProgress` hears the raw progress, so the section can bring things in at a
  * point of its choosing.
+ *
+ * The pen is a fishing hook hanging off the end of the line, so the line reads
+ * as being let down the page. Optional:
+ * - `start(approach)`: the progress at which drawing begins, for a piece that
+ *   should wait until the one above it has finished.
+ * - `progressOf(rect, vh)`: a different way to read progress from the runway's
+ *   position, for a screen that is not a runway (the title, at the very top).
+ * - `keepHook`: leave the hook showing once the piece is fully drawn, for the
+ *   very end of the line, where there is nothing further for it to go on to.
  */
-export default function ScrubbedLine({ sectionRef, parts, ends, width, height, onProgress }) {
+const defaultProgress = (rect, vh) => clamp((vh - rect.top) / rect.height, 0, 1);
+const startAtZero = () => 0;
+
+// A plain J hook with an eye, hanging from the point (0, 0) where it is tied on.
+// It always hangs straight down, whichever way the line is travelling, as a
+// weighted hook would.
+const HOOK = 'M0 2.5 L0 17 C0 26 -11 26 -11 17 L-11 12 M-11 12 L-7.2 15.6';
+
+export default function ScrubbedLine({
+  sectionRef,
+  parts,
+  ends,
+  width,
+  height,
+  onProgress,
+  start = startAtZero,
+  progressOf = defaultProgress,
+  keepHook = false,
+}) {
   const lineRef = useRef(null);
   const probeRef = useRef(null);
   const tipRef = useRef(null);
@@ -44,8 +72,12 @@ export default function ScrubbedLine({ sectionRef, parts, ends, width, height, o
   const drawnRef = useRef(0);
   const endsRef = useRef(ends);
   const progressRef = useRef(onProgress);
+  const startRef = useRef(start);
+  const progressOfRef = useRef(progressOf);
   endsRef.current = ends;
   progressRef.current = onProgress;
+  startRef.current = start;
+  progressOfRef.current = progressOf;
 
   const d = parts.join(' ');
 
@@ -68,12 +100,11 @@ export default function ScrubbedLine({ sectionRef, parts, ends, width, height, o
 
     const paint = (len) => {
       line.style.strokeDasharray = `${len} ${total + 1}`;
-      const showTip = len > 1 && len < total - 1;
+      const showTip = len > 1 && (keepHook || len < total - 1);
       tip.style.opacity = showTip ? '1' : '0';
       if (showTip) {
-        const pt = line.getPointAtLength(len);
-        tip.setAttribute('cx', pt.x);
-        tip.setAttribute('cy', pt.y);
+        const pt = line.getPointAtLength(Math.min(len, total));
+        tip.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
       }
     };
 
@@ -88,11 +119,15 @@ export default function ScrubbedLine({ sectionRef, parts, ends, width, height, o
     const target = () => {
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight;
-      const progress = clamp((vh - rect.top) / rect.height, 0, 1);
+      const progress = progressOfRef.current(rect, vh);
       const approach = Math.min(1, vh / rect.height);
       return {
         progress,
-        len: piecewise(progress, [0, ...endsRef.current(approach)], [0, ...marks]),
+        len: piecewise(
+          progress,
+          [startRef.current(approach), ...endsRef.current(approach)],
+          [0, ...marks]
+        ),
       };
     };
 
@@ -123,7 +158,7 @@ export default function ScrubbedLine({ sectionRef, parts, ends, width, height, o
     };
     // `d` stands for `parts`: the effect rebuilds whenever the geometry does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [d, sectionRef]);
+  }, [d, sectionRef, keepHook]);
 
   if (!width || !height) return null;
 
@@ -150,7 +185,16 @@ export default function ScrubbedLine({ sectionRef, parts, ends, width, height, o
         strokeLinejoin="round"
         style={{ strokeDasharray: `0 ${1e6}` }}
       />
-      <circle ref={tipRef} r={5} fill={TIP} style={{ opacity: 0 }} />
+      <g ref={tipRef} style={{ opacity: 0 }}>
+        <circle cx={0} cy={0} r={2.6} stroke={INK} strokeWidth={1.8} />
+        <path
+          d={HOOK}
+          stroke={INK}
+          strokeWidth={2.3}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
     </svg>
   );
 }

@@ -28,6 +28,14 @@ export function throughPoints(points) {
 const r = (n) => Math.round(n * 10) / 10;
 
 /**
+ * Where, across the width, the title screen hands the line to the first work.
+ * Not the middle like every other seam: the line hangs from the tip of the
+ * rod, just past the right-hand end of the "Works" lettering, and runs
+ * straight down from there.
+ */
+export const TITLE_EXIT = 0.975;
+
+/**
  * The last stretch of a frame's piece: from a point straight above `x`, down to
  * the middle of the bottom edge as one long S. It sets off heading straight down
  * and arrives heading straight down, which is how the next frame's piece leaves
@@ -84,7 +92,7 @@ export const continuing = (d) => d.replace(/^M[^C]*/, '').trim();
  * and out through the bottom edge. Returned separately because each is drawn
  * over its own stretch of scrolling.
  */
-export function workLineParts({ w, h, mark, box, gutter = 0 }) {
+export function workLineParts({ w, h, mark, box, gutter = 0, enterX = w / 2 }) {
   const cx = w / 2;
   const placed = placeMark(mark, box);
   const [sx, sy] = placed.start;
@@ -96,7 +104,7 @@ export function workLineParts({ w, h, mark, box, gutter = 0 }) {
   // The first handle is kept short so the line leaves the middle early and
   // heads over the mark's side, rather than hanging down into the site's column.
   const k = Math.min(sy * 0.5, 160);
-  const entry = `M${r(cx)} 0 C${r(cx)} ${r(sy * 0.2)} ${r(sx)} ${r(sy - k)} ${r(sx)} ${r(sy)}`;
+  const entry = `M${r(enterX)} 0 C${r(enterX)} ${r(sy * 0.2)} ${r(sx)} ${r(sy - k)} ${r(sx)} ${r(sy)}`;
 
   // On a phone the site sits straight below the mark, so heading for the middle
   // of the bottom edge would run the line through the description. With a

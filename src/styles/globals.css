@@ -393,16 +393,6 @@
 }
 /* ---- Works page ---- */
 
-/* The "scroll" nudge under the title. */
-@keyframes works-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(6px);
-  }
-}
 
 /* A work's sheet opening: up from a little below and a touch small, settling
    with a slight overshoot, the same feel as the project pages. */

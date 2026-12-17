@@ -4,11 +4,11 @@ import ScrubbedLine from './ScrubbedLine';
 import { throughPoints } from '../../lib/workLine';
 import { useFrameSize } from '../../hooks/useFrameSize';
 
-// The line comes in from the top edge, as it does on every screen, and ties
-// itself off in a small loop — the end of the string, for now.
+// The line comes in from the top edge, as it does on every screen, drifts a
+// little and comes to rest, with the hook left hanging at the end of it —
+// waiting for the next work to bite.
 const TAIL = [
-  [0.5, 0], [0.5, 0.1], [0.45, 0.2], [0.47, 0.3], [0.53, 0.36], [0.56, 0.32],
-  [0.52, 0.28], [0.49, 0.33], [0.51, 0.4],
+  [0.5, 0], [0.5, 0.1], [0.47, 0.2], [0.5, 0.29], [0.5, 0.36],
 ];
 
 // A plain screen, not a runway: this piece draws while the screen arrives.
@@ -40,6 +40,7 @@ export default function WorksEnd() {
           sectionRef={sectionRef}
           parts={parts}
           ends={ends}
+          keepHook
           width={w}
           height={h}
           onProgress={onProgress}

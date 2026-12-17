@@ -46,11 +46,12 @@ export default function Works() {
           container — which would be this <main>, which never scrolls, so the
           works would never pin. Clip trims the sideways overflow without that. */}
       <main className="min-h-screen overflow-x-clip bg-butter/10 text-navy-dark [background-image:radial-gradient(rgba(66,137,203,0.35)_1.5px,transparent_1.5px)] [background-size:40px_40px]">
-        {/* The sea sits behind everything up to the footer — first in the
-            wrapper, so the sections, which come after it, paint over it. */}
+        <WorksTitle />
+        {/* The sea sits behind the works, up to the footer — first in the
+            wrapper, so the sections, which come after it, paint over it. The
+            title screen is left clear: just the word and the line. */}
         <div className="relative">
-          <SeaBackdrop count={6 + WORKS.length * 5} />
-          <WorksTitle />
+          <SeaBackdrop count={4 + WORKS.length * 5} />
           {WORKS.map((work, i) => (
             <WorkSection key={work.id} work={work} index={i} onOpen={setOpen} />
           ))}
