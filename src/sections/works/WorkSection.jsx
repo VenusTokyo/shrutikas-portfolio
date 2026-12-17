@@ -69,7 +69,7 @@ export default function WorkSection({ work, index, onOpen }) {
             // The first work picks the line up where the title screen left it.
             enterX: index === 0 ? w * TITLE_EXIT : w / 2,
           }) : []),
-    [box, w, h, work.mark, isMobile]
+    [box, w, h, work.mark, isMobile, index]
   );
 
   // Only re-renders when the card crosses its threshold, not on every frame.
