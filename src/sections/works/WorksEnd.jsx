@@ -49,7 +49,7 @@ export default function WorksEnd() {
   return (
     <section ref={sectionRef} className="relative h-[100svh] w-full">
       <div ref={frameRef} className="absolute inset-0 overflow-hidden">
-        <FishSchool arrived={arrived} />
+        <FishSchool arrived={arrived} width={w} height={h} />
         <ScrubbedLine
           sectionRef={sectionRef}
           parts={parts}
