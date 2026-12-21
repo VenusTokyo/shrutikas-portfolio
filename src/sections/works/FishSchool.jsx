@@ -1,46 +1,70 @@
 import Image from 'next/image';
 
-// The fish gather close round the hook at the end of the line, which hangs at
-// the middle of the screen. Each is placed by its middle, as a share of the end
-// screen, in a loose, uneven cluster rather than a ring, and swims in from the
-// side its tail is on, so it arrives head first: the ones drawn facing right
-// come in from the left, the ones facing left from the right.
+// Each kind of fish at the size it would be next to the others: the angelfish
+// and the betta are the big ones, the little fish are tiny, the sardines long
+// and slim. Widths are on a wide screen (`vw`), held to `min`/`max` pixels so
+// a phone can still see the small ones and a big monitor doesn't blow them up.
+const KINDS = {
+  1: { iw: 637, ih: 125, faces: 'left', vw: 8, min: 56, max: 130 }, // sardine
+  2: { iw: 444, ih: 314, faces: 'right', vw: 10.5, min: 70, max: 170 }, // angelfish
+  3: { iw: 617, ih: 318, faces: 'left', vw: 9.5, min: 64, max: 150 }, // betta
+  4: { iw: 537, ih: 220, faces: 'left', vw: 5, min: 38, max: 82 }, // clownfish
+  5: { iw: 429, ih: 376, faces: 'right', vw: 6, min: 44, max: 96 }, // anglerfish
+  6: { iw: 287, ih: 240, faces: 'left', vw: 4.2, min: 32, max: 68 }, // pufferfish
+  7: { iw: 412, ih: 269, faces: 'right', vw: 7, min: 50, max: 112 }, // butterflyfish
+  8: { iw: 322, ih: 206, faces: 'right', vw: 3.4, min: 26, max: 56 }, // little fish
+};
+
+// The school round the hook, which hangs at the middle of the screen. Some kinds
+// come in pairs or small groups, as fish do. Each is placed by the middle of
+// its swim, as a share of the end screen, in a loose and uneven cluster.
 //
-// `vw` is its width on a wide screen, `min`/`max` keep it legible on a phone
-// and small on a big monitor. `delay` staggers the arrivals. Once there, each
-// glides a little way forward and back: `dx` is how far, in its facing
-// direction, and `swim` how long one glide takes — all different, so they
-// never fall into step.
+// Each swims steadily forward, the way it faces, along a short lane through its
+// place: `lane` is how long, in vw, and `swim` how many seconds one pass takes
+// (the small ones dart, the big ones cruise). It fades in at the start of the
+// lane and out at the end, then starts over, so the school keeps moving past
+// the hook without ever leaving it. `at` is how far along its lane it is when
+// it arrives, and `s` nudges its size so no two of a kind match. `delay`
+// staggers the arrivals.
 const FISH = [
-  { n: 7, iw: 412, ih: 269, from: 'left', x: 38, y: 33, vw: 7.5, min: 52, max: 120, delay: 0, dx: 22, swim: 5.2 },
-  { n: 2, iw: 444, ih: 314, from: 'left', x: 27, y: 53, vw: 8.5, min: 58, max: 135, delay: 300, dx: 16, swim: 6.4 },
-  { n: 8, iw: 322, ih: 206, from: 'left', x: 44, y: 63, vw: 6, min: 44, max: 95, delay: 560, dx: 28, swim: 4.3 },
-  { n: 5, iw: 429, ih: 376, from: 'left', x: 34, y: 76, vw: 6, min: 44, max: 95, delay: 420, dx: 12, swim: 7.0 },
-  { n: 3, iw: 617, ih: 318, from: 'right', x: 64, y: 39, vw: 8.5, min: 60, max: 135, delay: 150, dx: 20, swim: 5.8 },
-  { n: 1, iw: 637, ih: 125, from: 'right', x: 72, y: 58, vw: 9.5, min: 66, max: 150, delay: 460, dx: 30, swim: 4.7 },
-  { n: 4, iw: 537, ih: 220, from: 'right', x: 56, y: 70, vw: 7, min: 52, max: 110, delay: 680, dx: 18, swim: 5.5 },
-  { n: 6, iw: 287, ih: 240, from: 'right', x: 67, y: 79, vw: 4.5, min: 36, max: 72, delay: 240, dx: 10, swim: 6.8 },
+  { n: 2, x: 34, y: 40, s: 1, lane: 15, swim: 21, at: 0.45, delay: 0 },
+  { n: 7, x: 41, y: 27, s: 1, lane: 14, swim: 16, at: 0.6, delay: 200 },
+  { n: 8, x: 27, y: 61, s: 1, lane: 20, swim: 9, at: 0.35, delay: 450 },
+  { n: 8, x: 31, y: 66, s: 0.85, lane: 20, swim: 9.5, at: 0.42, delay: 520 },
+  { n: 8, x: 45, y: 71, s: 1.1, lane: 18, swim: 8.5, at: 0.55, delay: 600 },
+  { n: 5, x: 36, y: 75, s: 1, lane: 10, swim: 18, at: 0.5, delay: 380 },
+  { n: 3, x: 64, y: 34, s: 1, lane: 16, swim: 19, at: 0.5, delay: 120 },
+  { n: 1, x: 70, y: 51, s: 1, lane: 22, swim: 13, at: 0.4, delay: 300 },
+  { n: 1, x: 77, y: 56, s: 0.8, lane: 22, swim: 13.5, at: 0.47, delay: 360 },
+  { n: 4, x: 58, y: 63, s: 1, lane: 14, swim: 12, at: 0.6, delay: 650 },
+  { n: 4, x: 66, y: 72, s: 0.85, lane: 14, swim: 12.5, at: 0.36, delay: 720 },
+  { n: 6, x: 60, y: 77, s: 1, lane: 8, swim: 20, at: 0.5, delay: 260 },
 ];
 
 /**
  * The school that swims in once the hook has come to rest. Out of sight beyond
- * the screen's edges until `arrived`, then each eases in from its own side and
- * settles into a slow swim on the spot. Scrolling back up sends them off the
+ * the screen's edges until `arrived`, then each eases in from the side behind
+ * it, head first, and carries on swimming forward along its lane. Scrolling back up sends them off the
  * way they came.
  *
  * The arrival and the swim are on separate elements, so the two movements
- * never fight over one transform. Both are switched off for anyone who has
+ * never fight over one transform. The swim is held still until the school
+ * arrives, so each fish turns up partway along its lane, in plain sight. Both are switched off for anyone who has
  * asked for less motion (see globals.css): the fish are simply there.
  */
 export default function FishSchool({ arrived }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      {FISH.map((f) => {
-        const width = `clamp(${f.min}px, ${f.vw}vw, ${f.max}px)`;
-        const away = f.from === 'left' ? '-70vw' : '70vw';
+      {FISH.map((f, i) => {
+        const k = KINDS[f.n];
+        const width = `clamp(${Math.round(k.min * f.s)}px, ${(k.vw * f.s).toFixed(2)}vw, ${Math.round(k.max * f.s)}px)`;
+        // It comes in from behind itself, and swims on the way it was going.
+        const forward = k.faces === 'right' ? 1 : -1;
+        const away = `${-forward * 70}vw`;
         return (
           <div
-            key={f.n}
+            // eslint-disable-next-line react/no-array-index-key -- a fixed list; some fish repeat
+            key={i}
             className="works-fish absolute"
             style={{
               left: `${f.x}%`,
@@ -58,18 +82,18 @@ export default function FishSchool({ arrived }) {
             <div
               className="works-fish-swim"
               style={{
-                // Forward is right for the fish that came in from the left.
-                '--swim-dx': `${f.from === 'left' ? f.dx : -f.dx}px`,
+                '--lane': `${forward * f.lane}vw`,
                 animationDuration: `${f.swim}s`,
-                animationDelay: `-${(f.n * 0.7).toFixed(1)}s`,
+                animationDelay: `-${(f.at * f.swim).toFixed(2)}s`,
+                animationPlayState: arrived ? 'running' : 'paused',
               }}
             >
               <Image
                 src={`/fish/fish-${f.n}.png`}
                 alt=""
-                width={f.iw}
-                height={f.ih}
-                sizes={`${f.vw}vw`}
+                width={k.iw}
+                height={k.ih}
+                sizes={`${k.vw}vw`}
                 className="h-auto w-full select-none"
                 draggable={false}
               />
