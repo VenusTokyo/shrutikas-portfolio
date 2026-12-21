@@ -26,19 +26,11 @@ export default function WorksEnd() {
     [w, h]
   );
 
-  // Two moments, read off the same scroll: the words come in as the line nears
-  // the end, and the fish once the hook has actually reached it. Kept in refs
-  // as well as state so a scroll tick only re-renders when one of them flips.
-  const [shown, setShown] = useState(false);
+  // The fish come once the hook has actually reached the end of the line. Kept
+  // in a ref as well as state so a scroll tick only re-renders when it flips.
   const [arrived, setArrived] = useState(false);
-  const shownRef = useRef(false);
   const arrivedRef = useRef(false);
   const onProgress = useCallback((p) => {
-    const nextShown = p >= 0.8;
-    if (nextShown !== shownRef.current) {
-      shownRef.current = nextShown;
-      setShown(nextShown);
-    }
     const nextArrived = p >= LINE_DONE;
     if (nextArrived !== arrivedRef.current) {
       arrivedRef.current = nextArrived;
@@ -59,16 +51,6 @@ export default function WorksEnd() {
           height={h}
           onProgress={onProgress}
         />
-        <div
-          className="absolute inset-x-0 top-[86%] flex flex-col items-center gap-3 px-6 text-center font-gochi"
-          style={{
-            opacity: shown ? 1 : 0,
-            transform: shown ? 'none' : 'translateY(1rem)',
-            transition: 'opacity 500ms ease-out, transform 600ms cubic-bezier(.34,1.45,.5,1)',
-          }}
-        >
-          <p className="-rotate-2 text-2xl text-charcoal md:text-4xl">more on the horizon&hellip;</p>
-        </div>
       </div>
     </section>
   );
