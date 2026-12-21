@@ -6,6 +6,7 @@ import Bag from '../sections/v2/Bag';
 import Contact from '../sections/v2/Contact';
 import Footer from '../sections/v2/Footer';
 import Projects from '../sections/v2/Projects';
+import Works from '../sections/works/Works';
 
 // Absolute, and it has to be. A link preview is fetched by a crawler that has no
 // page to resolve a relative path against — "/og.png" is simply dropped, which is
@@ -54,11 +55,16 @@ export default function Home() {
         <meta name="twitter:image" content={OG_IMAGE} />
         <meta name="twitter:creator" content="@QuiteIronical" />
       </Head>
-      <main className="min-h-screen overflow-x-hidden bg-butter/10 text-navy-dark [background-image:radial-gradient(rgba(66,137,203,0.35)_1.5px,transparent_1.5px)] [background-size:40px_40px]">
+      {/* overflow-x-clip, not -hidden. Hidden on one axis turns the element into
+          a scroll container, and a sticky child sticks to its nearest scroll
+          container — which would be this <main>, which never scrolls, so the
+          works would never pin. Clip trims the sideways overflow without that. */}
+      <main className="min-h-screen overflow-x-clip bg-butter/10 text-navy-dark [background-image:radial-gradient(rgba(66,137,203,0.35)_1.5px,transparent_1.5px)] [background-size:40px_40px]">
         <Hero />
         <About />
         <Experience />
         <Projects />
+        <Works />
         <Bag />
         {/* <JunkDrawer /> */}
         <Contact />

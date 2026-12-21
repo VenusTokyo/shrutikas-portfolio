@@ -391,3 +391,19 @@
   box-shadow: 0 0 19px 19px cyan;
 
 }
+/* ---- Works page ---- */
+
+
+
+/* A work's sheet opening: up from a little below and a touch small, settling
+   with a slight overshoot, the same feel as the project pages. */
+@keyframes works-viewer-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
