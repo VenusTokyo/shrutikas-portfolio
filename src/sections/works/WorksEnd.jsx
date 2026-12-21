@@ -51,6 +51,17 @@ export default function WorksEnd() {
           height={h}
           onProgress={onProgress}
         />
+        {/* A small aside at the sea floor, once the hook has got there. */}
+        <p
+          className="absolute inset-x-0 top-[88%] px-6 text-center font-gochi text-base text-charcoal md:text-xl"
+          style={{
+            opacity: arrived ? 1 : 0,
+            transform: arrived ? 'rotate(-2deg)' : 'rotate(-2deg) translateY(0.75rem)',
+            transition: 'opacity 600ms ease-out 400ms, transform 700ms cubic-bezier(.34,1.45,.5,1) 400ms',
+          }}
+        >
+          reached rock bottom?
+        </p>
       </div>
     </section>
   );
