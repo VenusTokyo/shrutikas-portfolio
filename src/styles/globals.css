@@ -393,6 +393,39 @@
 }
 /* ---- Works page ---- */
 
+/* A fish by the hook, swimming: a glide forward, a slower drift back, with a
+   slight rise and dip on the way, as a fish holds its place in the water.
+   --swim-dx is how far forward, set on each fish (negative for one facing
+   left). */
+@keyframes works-fish-swim {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40% {
+    transform: translate(var(--swim-dx, 16px), -3px);
+  }
+  70% {
+    transform: translate(calc(var(--swim-dx, 16px) * 0.55), 2px);
+  }
+}
+
+.works-fish-swim {
+  animation-name: works-fish-swim;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Less motion: the fish are just there, still. */
+@media (prefers-reduced-motion: reduce) {
+  .works-fish {
+    transition: none !important;
+  }
+  .works-fish-swim {
+    animation: none;
+  }
+}
+
 
 /* A work's sheet opening: up from a little below and a touch small, settling
    with a slight overshoot, the same feel as the project pages. */

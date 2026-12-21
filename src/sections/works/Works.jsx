@@ -23,15 +23,15 @@ export default function Works() {
     <section id="works" aria-label="Works">
       <WorksTitle />
       {/* The sea sits behind the works — first in the wrapper, so the sections,
-          which come after it, paint over it. The title screen is left clear:
-          just the word, the rod and the line. */}
+          which come after it, paint over it. The title and end screens are
+          left clear: the rod at one end, the fish round the hook at the other. */}
       <div className="relative">
-        <SeaBackdrop count={4 + WORKS.length * 5} />
+        <SeaBackdrop count={WORKS.length * 5} />
         {WORKS.map((work, i) => (
           <WorkSection key={work.id} work={work} index={i} onOpen={setOpen} />
         ))}
-        <WorksEnd />
       </div>
+      <WorksEnd />
       <WorkViewer work={open} onClose={close} />
     </section>
   );
