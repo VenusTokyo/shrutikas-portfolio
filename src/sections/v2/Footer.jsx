@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import SocialRow from "../../components/ui/SocialRow";
 
 // The two wordmarks were sized in fixed pixels — 400 and 200 — which is a width
@@ -7,10 +6,7 @@ import SocialRow from "../../components/ui/SocialRow";
 // edge to edge and Shaw's last letter was cut off by the right margin. Both are
 // a share of the viewport now, capped at the sizes they used to be so nothing
 // changes on a wide screen.
-//
-// `worksLink` is off on the Works page itself, where it would point at the page
-// you are already on.
-export default function Footer({ worksLink = true }) {
+export default function Footer() {
     return (
         <section
             style={{
@@ -46,14 +42,6 @@ export default function Footer({ worksLink = true }) {
                 the sign-off does, since it is one line on a wide screen and two
                 on a phone. */}
             <div className="absolute inset-x-0 bottom-[7%] flex flex-col items-center gap-3 px-4 md:bottom-[6%] md:gap-4">
-                {worksLink && (
-                    <Link
-                        href="/works"
-                        className="font-gochi text-lg tracking-wider text-butter underline decoration-butter/40 underline-offset-4 transition-transform hover:translate-x-1 md:text-xl"
-                    >
-                        see the sites I designed and built &rarr;
-                    </Link>
-                )}
                 <SocialRow className="gap-3 md:gap-4" size="h-8 w-8 md:h-10 md:w-10" />
 
                 {/* Two lines on a phone, one on a wider screen. The separator

@@ -1,6 +1,5 @@
 import { useMemo, useRef } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import ScrubbedLine from './ScrubbedLine';
 import { throughPoints, continuing, TITLE_EXIT } from '../../lib/workLine';
 import { useFrameSize } from '../../hooks/useFrameSize';
@@ -113,10 +112,10 @@ const titleProgress = (rect, vh) => REST + (1 - REST) * clamp(-rect.top / (vh * 
 const titleEnds = () => [REST, 1];
 
 /**
- * The opening screen: the hand-lettered word across the whole width, low on
- * the screen, and a rod reaching over it with the line already let down. The
- * image sits inside the <h1>, with "Works" as its alt text, so the page still
- * has its heading for screen readers and search.
+ * The Works section's opening screen: the hand-lettered word across the whole
+ * width, low on the screen, and a rod reaching over it with the line already
+ * let down. The image sits inside the <h2>, with "Works" as its alt text, so
+ * the section still has its heading for screen readers and search.
  */
 export default function WorksTitle() {
   const sectionRef = useRef(null);
@@ -128,13 +127,6 @@ export default function WorksTitle() {
   return (
     <section ref={sectionRef} className="relative h-[100svh] w-full">
       <div ref={frameRef} className="absolute inset-0 overflow-hidden">
-        <Link
-          href="/"
-          className="absolute left-4 top-4 z-10 font-gochi text-base text-charcoal transition-colors hover:text-ocean md:left-8 md:top-6 md:text-lg"
-        >
-          &larr; home
-        </Link>
-
         {gear && (
           <svg
             className="pointer-events-none absolute inset-0"
@@ -195,9 +187,8 @@ export default function WorksTitle() {
           height={h}
         />
 
-        {/* The lettering already runs uphill, so it isn't tilted further. It
-            is the first thing on screen, so it loads first. */}
-        <h1
+        {/* The lettering already runs uphill, so it isn't tilted further. */}
+        <h2
           className="absolute -translate-y-1/2"
           style={{ left: `${((1 - SPAN) / 2) * 100}%`, width: `${SPAN * 100}%`, top: `${MIDDLE * 100}%` }}
         >
@@ -206,12 +197,11 @@ export default function WorksTitle() {
             alt="Works"
             width={3141}
             height={763}
-            priority
             sizes="92vw"
             className="h-auto w-full select-none"
             draggable={false}
           />
-        </h1>
+        </h2>
       </div>
     </section>
   );

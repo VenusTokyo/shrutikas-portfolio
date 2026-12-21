@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import ScrubbedLine from './ScrubbedLine';
 import { throughPoints } from '../../lib/workLine';
 import { useFrameSize } from '../../hooks/useFrameSize';
@@ -11,7 +10,8 @@ const TAIL = [
   [0.5, 0], [0.5, 0.1], [0.47, 0.2], [0.5, 0.29], [0.5, 0.36],
 ];
 
-// A plain screen, not a runway: this piece draws while the screen arrives.
+// A short screen, not a runway: this piece draws while it arrives. Shorter than
+// a full screen so the home page moves on to the next section without a gap.
 const ends = () => [1];
 
 export default function WorksEnd() {
@@ -34,7 +34,7 @@ export default function WorksEnd() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-[100svh] w-full">
+    <section ref={sectionRef} className="relative h-[70svh] w-full">
       <div ref={frameRef} className="absolute inset-0 overflow-hidden">
         <ScrubbedLine
           sectionRef={sectionRef}
@@ -54,12 +54,6 @@ export default function WorksEnd() {
           }}
         >
           <p className="-rotate-2 text-2xl text-charcoal md:text-4xl">more on the horizon&hellip;</p>
-          <Link
-            href="/"
-            className="text-lg text-ocean transition-transform hover:-translate-x-1 md:text-xl"
-          >
-            &larr; home
-          </Link>
         </div>
       </div>
     </section>
