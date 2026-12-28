@@ -208,7 +208,7 @@ export default function HairClip() {
               w={1280}
               h={720}
               label="The working prototype: a GIF is picked on the phone, sent to the clip, and plays on the small screen"
-              caption="Pick a GIF, send it, and there it is. (No sound.)"
+              caption="Pick a GIF, send it, and there it is."
             />
             <div className="space-y-4">
               <p>
