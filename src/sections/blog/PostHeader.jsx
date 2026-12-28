@@ -11,7 +11,7 @@ export default function PostHeader({ post }) {
         </h1>
         <p className="mt-4 font-gochi text-[23px] leading-snug">
           By{' '}
-          <Link href="/" rel="author" className="underline decoration-ocean decoration-2 underline-offset-4">
+          <Link href="/" rel="author" className="transition-colors hover:text-ocean">
             Shrutika Shaw
           </Link>
         </p>

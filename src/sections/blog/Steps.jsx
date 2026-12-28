@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 /** One numbered step. The number comes from its place in the list. */
-/** `skip` says in small brackets who can pass over this step. */
-export function Step({ title, skip, children }) {
+/** `skip` says in small brackets who can pass over this step; `id` lets a link jump to it. */
+export function Step({ id, title, skip, children }) {
   return (
-    <li className="relative pb-20 [counter-increment:step] md:pb-[88px]">
+    <li id={id} className="relative scroll-mt-6 pb-20 [counter-increment:step] md:pb-[88px]">
       <span
         data-bead
         aria-hidden="true"

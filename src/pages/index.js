@@ -8,11 +8,11 @@ import Footer from '../sections/v2/Footer';
 import Projects from '../sections/v2/Projects';
 import Works from '../sections/works/Works';
 import BlogList from '../sections/blog/BlogList';
+import { SITE_URL } from '../lib/site';
 
 // Absolute, and it has to be. A link preview is fetched by a crawler that has no
 // page to resolve a relative path against — "/og.png" is simply dropped, which is
 // why the card came back with a title, a description and a blank square.
-const SITE_URL = 'https://shrutika.space';
 const OG_IMAGE = `${SITE_URL}/og.png`;
 const TITLE = "Shrutika's World";
 const DESCRIPTION = 'A small corner of the internet, the portfolio of Shrutika Shaw.';

@@ -2,8 +2,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Footer from '../v2/Footer';
 import { blogFonts } from './fonts';
-
-const SITE_URL = 'https://shrutika.space';
+import { SITE_URL } from '../../lib/site';
 
 /** The dotted page, the way back, and everything a link preview reads. */
 export default function BlogLayout({ title, seoTitle, description, path, image = '/og.png', imageAlt, type = 'website', date, back, children }) {
@@ -21,7 +20,9 @@ export default function BlogLayout({ title, seoTitle, description, path, image =
     url,
     mainEntityOfPage: url,
     author,
-    ...(date && { datePublished: date }),
+    publisher: author,
+    inLanguage: 'en',
+    ...(date && { datePublished: date, dateModified: date }),
   };
   return (
     <>

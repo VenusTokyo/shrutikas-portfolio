@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shrutika.space/sitemap.xml
+Sitemap: https://www.shrutika.space/sitemap.xml

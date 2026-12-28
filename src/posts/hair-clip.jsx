@@ -1,3 +1,4 @@
+import Head from 'next/head';
 import Image from 'next/image';
 import Steps, { Step } from '../sections/blog/Steps';
 import { Beside, Code, Cutout, Download, Loop, More, Oops, Out, Pair, Parts, Screenshot, Todo, Video, WhatIs } from '../sections/blog/blocks';
@@ -88,6 +89,69 @@ const KIT = [
   ['Jumper wires: a pin at one end, a hole at the other', jumperWires, 'A ribbon of coloured jumper wires, with metal pins on one end and black sockets on the other'],
 ];
 
+// Worded the way people type them into a search box, exact error messages and all.
+// Shown at the end of the post, and handed to search engines as plain answers.
+const FIXES = [
+  {
+    q: 'ESP32-C3 upload stops at "Failed to start stub flasher"',
+    a: "Put the board in upload mode: hold BOOT, tap RST, let go of BOOT, then upload again. If it still stops there, upload without the stub flasher. On Windows, the flash.bat file in my code does that for you.",
+    step: 'upload-fails',
+  },
+  {
+    q: 'New ESP32-C3 SuperMini keeps connecting and disconnecting',
+    a: "It usually isn't broken. A new board can have no program on it, so it keeps restarting. Hold BOOT, tap RST and let go of BOOT. It stays connected, and you can upload your first program.",
+    step: 'computer',
+  },
+  {
+    q: 'ST7735 screen is blank or white',
+    a: 'If there is no light at all, check the VCC, GND and LED wires. If it lights up but stays empty, check CS, RESET, A0, SDA and SCK.',
+    step: 'test-screen',
+  },
+  {
+    q: 'ST7735 screen shows wrong colours or noise along an edge',
+    a: 'In the code, change INITR_BLACKTAB to INITR_GREENTAB or INITR_REDTAB, then upload again. These screens come in slightly different versions.',
+    step: 'test-screen',
+  },
+  {
+    q: '192.168.4.1 won\'t open on my phone',
+    a: 'Check your phone is on the HairClip Wi-Fi, type http:// in front of the number, and turn off mobile data for a moment. "No internet" is normal, so stay connected.',
+    step: 'send-gif',
+  },
+];
+
+const QUESTIONS = [
+  {
+    q: 'Which ESP32-C3 pins does the ST7735 screen connect to?',
+    a: 'VCC to 5V, GND to G, CS to 7, RESET to 10, A0 (also called DC) to 3, SDA to 6, SCK to 4 and LED to 3.3.',
+  },
+  {
+    q: 'Can I wear it in my hair now?',
+    a: 'Not yet. This makes the screen, the phone control and the GIFs work. The battery, case and clip come next.',
+  },
+  {
+    q: 'Do I need to know how to code?',
+    a: 'No. You copy one program, download the other, and change one line: your password.',
+  },
+  {
+    q: 'How much does a DIY digital hair clip cost?',
+    a: "The ESP32, screen, breadboard and wires came to about ₹660 on Robocraze in December 2026, before delivery. The USB cable and soldering things are extra if you don't have them.",
+  },
+  {
+    q: 'Do I need an app or the internet?',
+    a: "You need the internet to set up your computer. After that, no. Your phone joins the clip's own Wi-Fi and opens a page in the browser, so there's no app to install.",
+  },
+];
+
+const ANSWERS = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [...FIXES, ...QUESTIONS].map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
 /** A looping picture from public/blog/hair-clip/, still for anyone who wants less motion. */
 const Gif = ({ name, w, h, alt }) => (
   <picture>
@@ -110,6 +174,9 @@ const ClipScreen = ({ children, caption, centred }) => (
 export default function HairClip() {
   return (
     <>
+      <Head>
+        <script key="answers" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ANSWERS) }} />
+      </Head>
       <Parts
         items={[
           { name: 'ESP32-C3 SuperMini', href: 'https://robocraze.com/products/esp32-c3-super-mini-development-board-unsoldered', more: ' (preferably a soldered one)' },
@@ -164,29 +231,31 @@ export default function HairClip() {
               The code is <Out href={REPO}>on GitHub</Out>. Tell me there if something doesn&apos;t work, or add your own
               ideas for everyone to use.
             </WhatIs>
+            <h3 className="font-gochi text-[34px] leading-none">Problems and quick fixes</h3>
+            {FIXES.map(({ q, a, step }) => (
+              <More key={q} title={q}>
+                <p className="max-w-[38em]">
+                  {a}{' '}
+                  <a href={`#${step}`} className="font-bold text-[#2f6ea9] underline underline-offset-4">
+                    See that step
+                  </a>
+                </p>
+              </More>
+            ))}
             <h3 className="font-gochi text-[34px] leading-none">Quick questions</h3>
-            <More title="Can I wear it in my hair now?">
-              <p>Not yet. This makes the screen, the phone control and the GIFs work. The battery, case and clip come next.</p>
-            </More>
-            <More title="Do I need to know how to code?">
-              <p>No. You copy one program, download the other, and change one line: your password.</p>
-            </More>
-            <More title="How much does it cost?">
-              <p>
-                The ESP32, screen, breadboard and wires came to about ₹660 on Robocraze in December 2026, before delivery.
-                The USB cable and soldering things are extra if you don&apos;t have them.
-              </p>
-            </More>
-            <More title="Do I need an app or the internet?">
-              <p>
-                You need the internet to set up your computer. After that, no. Your phone joins the clip&apos;s own Wi-Fi
-                and opens a page in the browser, so there&apos;s no app to install.
-              </p>
-            </More>
+            {QUESTIONS.map(({ q, a }) => (
+              <More key={q} title={q}>
+                <p className="max-w-[38em]">{a}</p>
+              </More>
+            ))}
           </>
         }
       >
         <Step title="Meet the parts">
+          <WhatIs term="The short version">
+            Join a 1.8 inch TFT display to an ESP32-C3 SuperMini with eight wires, upload my free code with Arduino IDE,
+            then send it a GIF from your phone&apos;s browser.
+          </WhatIs>
           <WhatIs term="What's a digital hair clip?">
             A hair clip with a tiny screen on it, so you can wear a picture, a GIF or your mood. A small computer behind
             the screen runs it, and you pick what it shows from your phone.
@@ -312,7 +381,7 @@ export default function HairClip() {
           />
         </Step>
 
-        <Step title="Get your computer ready" skip="skip if Arduino IDE, the ESP32 boards and the screen library are already set up">
+        <Step id="computer" title="Get your computer ready" skip="skip if Arduino IDE, the ESP32 boards and the screen library are already set up">
           <p>You write the program on your computer, then send it to the ESP32 over USB. Arduino IDE is a free app that does both.</p>
           <Todo>
             <li>
@@ -356,7 +425,7 @@ export default function HairClip() {
             The name your computer gives to the USB socket your ESP32 is plugged into. Pick the wrong one and the program
             has nowhere to go. Not sure? Unplug the ESP32 and see which name disappears.
           </WhatIs>
-          <Oops title="Does it keep connecting and disconnecting?">
+          <Oops title="Does your ESP32 keep connecting and disconnecting?">
             <p>
               Mine did. It doesn&apos;t mean your ESP32 is broken. A brand new one can have no program on it, so it keeps
               restarting, and your computer sees it come and go. Put it in upload mode by hand:
@@ -390,7 +459,7 @@ export default function HairClip() {
           </WhatIs>
         </Step>
 
-        <Step title="Test the screen">
+        <Step id="test-screen" title="Test the screen">
           <p>
             Start small, so you know the wiring is right. In Arduino IDE, choose <b>File</b>, then <b>New Sketch</b>.
             (A sketch is just Arduino&apos;s word for a program.) Replace everything in it with this, and press the arrow
@@ -427,12 +496,11 @@ export default function HairClip() {
           </More>
         </Step>
 
-        <Step title="If the upload fails" skip="skip if yours worked">
+        <Step id="upload-fails" title="If the upload fails" skip="skip if yours worked">
           <p>Mine did.</p>
-          <Oops title="Where I got stuck">
+          <Oops title="Where I got stuck: &quot;Failed to start stub flasher&quot;">
             <p>
-              The computer could see my ESP32, but every upload stopped at &quot;Failed to start stub flasher&quot;. It
-              looked like a broken board. It wasn&apos;t.
+              The computer could see my ESP32, but every upload stopped at that message. It looked like a broken board. It wasn&apos;t.
             </p>
           </Oops>
           <p>
@@ -507,7 +575,7 @@ export default function HairClip() {
           </More>
         </Step>
 
-        <Step title="Send it a GIF from your phone">
+        <Step id="send-gif" title="Send it a GIF from your phone">
           <Beside
             photo={
               // The page with its preview left empty, so the GIF can move in it.
