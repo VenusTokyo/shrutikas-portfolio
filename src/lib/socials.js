@@ -9,6 +9,7 @@
 const icon = (name) => `https://img.icons8.com/doodle/48/${name}.png`;
 
 export const SOCIALS = [
+  { label: 'Blog', href: '/blog', icon: '/blog/icon.png' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shrutika-shaw/', icon: icon('linkedin--v2') },
   { label: 'GitHub', href: 'https://github.com/VenusTokyo', icon: icon('github--v1') },
   { label: 'Email', href: 'mailto:shrutika.shaw2015@gmail.com', icon: icon('gmail') },
@@ -16,9 +17,9 @@ export const SOCIALS = [
   { label: 'Buy me a coffee', href: 'https://buymeacoffee.com/venustokyo', icon: icon('coffee-to-go') },
 ];
 
-// mailto: has nowhere to open to, so it keeps the current tab and needs no
-// opener guard; everything else leaves the site.
+// mailto: has nowhere to open to and the blog is part of this site, so both keep
+// the current tab and need no opener guard; everything else leaves the site.
 export const linkProps = (href) =>
-  href.startsWith('mailto:')
+  href.startsWith('mailto:') || href.startsWith('/')
     ? {}
     : { target: '_blank', rel: 'noopener noreferrer' };
