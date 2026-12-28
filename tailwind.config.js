@@ -7,6 +7,7 @@ module.exports = {
     './src/pages/**/*.{js,ts,jsx,tsx}',
     './src/components/**/*.{js,ts,jsx,tsx}',
     './src/sections/**/*.{js,ts,jsx,tsx}',
+    './src/posts/**/*.{js,ts,jsx,tsx}',
     './src/app/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
@@ -43,6 +44,9 @@ module.exports = {
         marker: ['var(--font-kalam)', '"Kalam"', 'cursive'],
         // v2 paragraph font
         gochi: ['var(--font-gochi)', '"Gochi Hand"', 'cursive'],
+        // blog titles, and the plainer face its long instructions are set in
+        brush: ['var(--font-brush)', '"Caveat Brush"', 'cursive'],
+        read: ['var(--font-read)', '"Nunito Sans"', 'sans-serif'],
       },
     },
   },

@@ -7,6 +7,7 @@ import Contact from '../sections/v2/Contact';
 import Footer from '../sections/v2/Footer';
 import Projects from '../sections/v2/Projects';
 import Works from '../sections/works/Works';
+import BlogTeaser from '../sections/blog/BlogTeaser';
 
 // Absolute, and it has to be. A link preview is fetched by a crawler that has no
 // page to resolve a relative path against — "/og.png" is simply dropped, which is
@@ -67,6 +68,7 @@ export default function Home() {
         <Works />
         <Bag />
         {/* <JunkDrawer /> */}
+        <BlogTeaser />
         <Contact />
         <Footer />
       </main>
