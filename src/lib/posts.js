@@ -25,11 +25,9 @@ export const POSTS = [
     },
     // The day it goes live, as 'YYYY-MM-DD'. Set it together with `done`.
     date: '2026-12-28',
-    // { src, w, h } of the real thing, cut out on a transparent background. The
-    // outline stands in until there is one.
-    art: { src: '/blog/hair-clip/gif-on-screen-still.webp', w: 533, h: 878 },
+    // Drawn on /blog until there is a cover.
     outline: { src: '/blog/hair-clip-outline.svg', w: 736, h: 742 },
-    // The looping cut-out at the top of the post, and the plain picture used when
+    // The looping cut-out on /blog and at the top of the post, and the plain picture used when
     // someone shares the link. All paths under /public.
     cover: {
       src: '/blog/hair-clip/gif-on-screen.webp',

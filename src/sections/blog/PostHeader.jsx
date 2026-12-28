@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Loop, Photo } from './blocks';
 
 export default function PostHeader({ post }) {
@@ -8,6 +9,12 @@ export default function PostHeader({ post }) {
         <h1 className="font-brush text-[clamp(48px,6.4vw,84px)] leading-[0.95] text-ocean [text-wrap:balance]">
           {post.title}
         </h1>
+        <p className="mt-4 font-gochi text-[23px] leading-snug">
+          By{' '}
+          <Link href="/" rel="author" className="underline decoration-ocean decoration-2 underline-offset-4">
+            Shrutika Shaw
+          </Link>
+        </p>
         <p className="my-5 max-w-[19em] font-gochi text-[23px] leading-snug md:text-[26px]">{post.intro}</p>
         <p className="font-gochi text-[21px] leading-snug text-[#2f6ea9]">{post.facts}</p>
       </div>

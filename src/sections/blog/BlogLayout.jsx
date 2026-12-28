@@ -33,6 +33,7 @@ export default function BlogLayout({ title, seoTitle, description, path, image =
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="description" content={description} />
+        <meta name="author" content="Shrutika Shaw" />
         <link rel="canonical" href={url} />
         <meta property="og:type" content={type} />
         <meta property="og:site_name" content="Shrutika's World" />
