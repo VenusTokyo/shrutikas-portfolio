@@ -17,7 +17,7 @@ export default function Post({ slug }) {
       description={post.seo?.description ?? post.intro}
       path={`/blog/${slug}`}
       image={post.cover?.share}
-      imageAlt={post.cover?.alt}
+      imageAlt={post.cover?.shareAlt}
       type="article"
       date={post.date}
       back={{ href: '/blog', label: 'Back to the blog' }}

@@ -35,7 +35,10 @@ export const POSTS = [
       w: 533,
       h: 878,
       alt: 'The small screen playing a GIF of a cartoon character with cat ears, surrounded by pink bubbles and gold sparkles',
-      share: '/blog/hair-clip/share.jpg',
+      // The top of the post on a desktop, 1200x630. Give a new picture a new
+      // name: chat apps keep showing the old one for an address they know.
+      share: '/blog/hair-clip/link-preview.jpg',
+      shareAlt: 'How to make the viral digital hair clip, by Shrutika Shaw, next to the small screen playing a GIF',
     },
   },
 ];
